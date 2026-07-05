@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F1EDE3;
+  color: #1F2D3D;
+}
+
+::selection {
+  background-color: #B08D57;
+  color: #F1EDE3;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #2F4B3C;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.card-perforation {
+  background-image: radial-gradient(circle, #F1EDE3 2px, transparent 2px);
+  background-size: 10px 10px;
+  background-position: -1px -1px;
+}
