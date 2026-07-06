@@ -47,20 +47,14 @@ export default function Home() {
     setEvaluationStatus(null);
   }
 
-  async function handleEvaluationSubmit(data) {
-    const response = await fetch("/api/evaluation", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
+  function handleEvaluationSubmit(data) {
+    const subject = encodeURIComponent(`Free evaluation request: ${data.address}`);
+    const body = encodeURIComponent(
+      `Name: ${data.name}\nProperty address: ${data.address}\nContact info: ${data.contact}`
+    );
+    window.location.href = `mailto:kimhelenaestate@gmail.com?subject=${subject}&body=${body}`;
 
-    const result = await response.json();
-    if (!response.ok) {
-      setEvaluationStatus({ type: "error", message: result.error || "Unable to submit your request." });
-      return;
-    }
-
-    setEvaluationStatus({ type: "success", message: "Your evaluation request has been received. Our team will contact you shortly." });
+    setEvaluationStatus({ type: "success", message: "We opened your email app with your request pre-filled. Please hit send there to reach us." });
   }
 
   return (
