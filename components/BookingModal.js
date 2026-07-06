@@ -6,14 +6,21 @@ export default function BookingModal({ visible, onClose, onSubmit, success }) {
   function handleSubmit(event) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-
-    onSubmit({
+    const data = {
       name: formData.get("name"),
       email: formData.get("email"),
       date: formData.get("date"),
       time: formData.get("time"),
       message: formData.get("message"),
-    });
+    };
+
+    const subject = encodeURIComponent(`Consultation request from ${data.name}`);
+    const body = encodeURIComponent(
+      `Name: ${data.name}\nEmail: ${data.email}\nPreferred date: ${data.date}\nPreferred time: ${data.time}\n\nMessage:\n${data.message || "(none provided)"}`
+    );
+    window.location.href = `mailto:kimhelenaestate@gmail.com?subject=${subject}&body=${body}`;
+
+    onSubmit(data);
   }
 
   return (
@@ -23,11 +30,11 @@ export default function BookingModal({ visible, onClose, onSubmit, success }) {
       aria-modal="true"
       aria-label="Schedule a consultation"
     >
-      <div className="relative w-full max-w-4xl overflow-hidden rounded-[2rem] bg-paper shadow-2xl">
+      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[2rem] bg-paper shadow-2xl">
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-full bg-ink/10 p-3 text-ink transition hover:bg-ink/20 focus-ring"
+          className="absolute right-4 top-4 rounded-full bg-ink/10 p-3 text-ink transition hover:bg-ink/20 focus-ring z-10"
           aria-label="Close booking form"
         >
           ✕
@@ -65,10 +72,11 @@ export default function BookingModal({ visible, onClose, onSubmit, success }) {
                   Request sent
                 </p>
                 <h3 className="font-display text-2xl text-ink mb-4">
-                  Thank you, we’ll be in touch shortly.
+                  Almost done — check your email app
                 </h3>
                 <p className="text-ink/70">
-                  One of our Seoul specialists will contact you soon to confirm your consultation date and time.
+                  We opened your email app with your consultation request pre-filled.
+                  Please hit send there to reach us — nothing sends automatically from this page.
                 </p>
                 <button
                   type="button"

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Gallery from "@/components/Gallery";
@@ -37,6 +38,12 @@ export default async function PropertyPage({ params }) {
       <Header />
       <main className="bg-cream">
       <div className="max-w-6xl mx-auto px-6 py-12">
+        <Link
+          href="/listings"
+          className="inline-block font-mono text-xs uppercase tracking-widest text-forest hover:underline mb-6"
+        >
+          ← Back to listings
+        </Link>
         <p className="font-mono text-xs uppercase tracking-widest text-brass mb-3">
           Lot {property.lot_number} · {property.status}
         </p>

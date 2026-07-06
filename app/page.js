@@ -109,7 +109,7 @@ export default function Home() {
                 priority
               />
             </div>
-            <div className="absolute -bottom-8 -left-8 bg-forest text-paper rounded-xl p-6 shadow-xl max-w-xs hidden sm:block">
+            <div className="absolute -bottom-6 left-4 right-4 sm:left-auto sm:right-auto sm:-bottom-8 sm:-left-8 bg-forest text-paper rounded-xl p-6 shadow-xl sm:max-w-xs">
               <p className="font-display text-lg mb-3">Why choose us</p>
               <ul className="space-y-2 text-sm">
                 {["Verified listings only", "Transparent pricing", "Local market experts", "No pressure, ever"].map(
